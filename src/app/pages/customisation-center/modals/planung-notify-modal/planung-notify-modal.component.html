@@ -1,0 +1,50 @@
+<cx-modal
+  #modal
+  [title]="'Cancel show' | cxTrans:'email-center/planung-modal.Title'"
+  [additionalText]="'Avatar 3,  3D OmU' | cxTrans:'email-center/planung-modal.Subtitle'"
+  maxWidth="500px"
+  (closed)="reset()"
+>
+  <ng-template>
+    <div class="d-flex flex-column gap-16">
+      <p class="p2 c-t-b-900 m-0">
+        {{
+          'Thu, 10.12.2026 · 20:15 · Saal 3 — 86 tickets sold to 64 customers.'
+            | cxTrans:'email-center/planung-modal/summary.Text'
+        }}
+      </p>
+
+      <cx-alert
+        type="warning"
+        class="d-block full-width"
+        alertStyle="one-line"
+        [title]="'Refunds:' | cxTrans:'email-center/planung-modal/refunds.Title'"
+        [message]="'handled separately, not by this email.' | cxTrans:'email-center/planung-modal/refunds.Text'"
+      />
+
+      <div class="d-flex flex-column gap-8">
+        <p class="p2 c-t-b-900 m-0">
+          {{ 'Customer notification:' | cxTrans:'email-center/planung-modal/notification.Label' }}
+        </p>
+
+        <cx-checkbox
+          [text]="'Send “Show cancelled” email to 64 customers' | cxTrans:'email-center/planung-modal/send-email.Label'"
+          [ngModel]="sendEmail()"
+          (ngModelChange)="sendEmail.set($event)"
+        />
+      </div>
+    </div>
+  </ng-template>
+
+  <div buttons>
+    <button type="button" class="button secondary compact" (click)="onPreviewEmail()">
+      <span>{{ 'Preview email' | cxTrans:'email-center/planung-modal/preview.Button' }}</span>
+    </button>
+    <button type="button" class="button tertiary" (click)="close()">
+      <span>{{ 'Back' | cxTrans:'email-center/planung-modal/back.Button' }}</span>
+    </button>
+    <button type="button" class="button primary compact" (click)="confirmCancelShow()">
+      <span>{{ 'Cancel show' | cxTrans:'email-center/planung-modal/confirm.Button' }}</span>
+    </button>
+  </div>
+</cx-modal>

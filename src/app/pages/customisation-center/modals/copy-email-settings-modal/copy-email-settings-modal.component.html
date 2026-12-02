@@ -1,0 +1,43 @@
+<cx-modal
+  #modal
+  [title]="'Copy Email Settings' | cxTrans:'email-center/copy-modal.Title'"
+  maxWidth="480px"
+  (closed)="reset()"
+>
+  <ng-template>
+    <div class="d-flex flex-column gap-16">
+      <p class="p2 c-t-b-900 m-0">
+        {{
+          'Choose a source to copy notification send modes into [[target]].'
+            | cxTrans:'email-center/copy-modal.Text':[['target', targetScopeName()]]
+        }}
+      </p>
+
+      <cx-select
+        class="full-width d-block"
+        outputType="string"
+        [label]="'Copy settings from' | cxTrans:'email-center/copy-modal/source.Label'"
+        [placeholder]="'Select source' | cxTrans:'email-center/copy-modal/source.Placeholder'"
+        [canUnselect]="false"
+        [hasResetOption]="false"
+        [options]="sourceOptions()"
+        [ngModel]="selectedSourceId()"
+        (ngModelChange)="onSourceChange($event)"
+      />
+    </div>
+  </ng-template>
+
+  <div buttons>
+    <button type="button" class="button tertiary" (click)="close()">
+      <span>{{ 'Cancel' | cxTrans:'email-center/copy-modal/cancel.Button' }}</span>
+    </button>
+    <button
+      type="button"
+      class="button primary compact"
+      [disabled]="!canCopy()"
+      (click)="confirmCopy()"
+    >
+      <span>{{ 'Copy settings' | cxTrans:'email-center/copy-modal/confirm.Button' }}</span>
+    </button>
+  </div>
+</cx-modal>

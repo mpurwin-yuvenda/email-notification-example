@@ -1,0 +1,279 @@
+<div class="d-flex flex-column gap-16 full-width">
+  <div class="d-flex flex-column gap-8">
+    <cx-header
+      [heading]="'EMAIL CENTER' | cxTrans:'email-center/header.Title'"
+      class="d-block"
+    />
+    <p class="p1 c-t-b-900 m-0">
+      {{
+        'Set up the automatic emails your customers receive when a show they booked is cancelled or changed.'
+          | cxTrans:'email-center/header.Subtitle'
+      }}
+    </p>
+  </div>
+
+  <div class="d-flex gap-16 align-items-end flex-wrap">
+    <cx-select
+      class="full-width d-block"
+      cxMaxWidth="315px"
+      outputType="string"
+      [options]="cinemaOptions()"
+      [canUnselect]="true"
+      [hasResetOption]="true"
+      [label]="'Select Cinema' | cxTrans:'email-center/cinema-select.Label'"
+      [placeholder]="'Select cinema' | cxTrans:'email-center/cinema-select.Placeholder'"
+      [ngModel]="selectedCinemaId()"
+      (ngModelChange)="onCinemaChange($event)"
+    />
+
+    <button type="button" class="button secondary compact" (click)="copyModal.open()">
+      <i class="ri-file-copy-2-line"></i>
+      <span>{{ 'Copy Email Settings' | cxTrans:'email-center/copy-settings.Button' }}</span>
+    </button>
+  </div>
+
+  <cx-section-box borderRadius="4px" contentPadding="16px" class="d-block full-width">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-16">
+      <div class="d-flex flex-column gap-4">
+        <span class="t3 regular c-t-g-500">
+          {{ 'Last updated' | cxTrans:'email-center/last-updated.Label' }}
+        </span>
+        <span class="p3 semibold c-t-b-700">{{ activeLastUpdated() }}</span>
+      </div>
+
+      <div class="d-flex align-items-center gap-16 flex-wrap">
+        <button type="button" class="button tertiary" (click)="onRestoreSystemDefault()">
+          <i class="ri-refresh-line"></i>
+          <span>{{ 'Restore System Default' | cxTrans:'email-center/restore-default.Button' }}</span>
+        </button>
+
+        <button type="button" class="button secondary compact" (click)="publishModal.open()">
+          <i class="ri-upload-line"></i>
+          <span>{{ 'Publish to cinemas' | cxTrans:'email-center/publish.Button' }}</span>
+        </button>
+
+        <button type="button" class="button primary compact" (click)="onSaveAsDefault()">
+          <i class="ri-send-plane-2-line"></i>
+          <span>{{ 'Save as Default' | cxTrans:'email-center/save-default.Button' }}</span>
+        </button>
+      </div>
+    </div>
+  </cx-section-box>
+
+  <div class="email-center__columns">
+    <div class="email-center__left d-flex flex-column gap-16">
+      <h2 class="p2 semibold c-t-b-900 transform-none m-0">{{ settingsHeading() }}</h2>
+
+      <div class="d-flex flex-column gap-8 full-width">
+        <p class="t3 c-t-b-700 letter-spacing-1 m-0">
+          {{ 'SHOW CHANGE EMAILS' | cxTrans:'email-center/show-change.Title' }}
+        </p>
+
+        <cx-alert
+          type="info"
+          class="d-block full-width"
+          alertStyle="one-line"
+          [title]="'Sent to:' | cxTrans:'email-center/sent-to.Title'"
+          [message]="
+            'the email address used for the ticket purchase. Refunds stay a manual process.'
+              | cxTrans:'email-center/sent-to.Text'
+          "
+        />
+
+        @for (card of eventCards(); track card.id) {
+          <cx-section-box borderRadius="16px" contentPadding="16px 24px" class="d-block full-width">
+            <div class="d-flex flex-column gap-16">
+              <div class="d-flex align-items-start justify-content-between gap-12">
+                <div class="d-flex flex-column gap-4 flex-grow">
+                  <p class="p3 semibold c-t-b-700 m-0">{{ card.title }}</p>
+                  <p class="p3 c-t-g-700 m-0">{{ card.description }}</p>
+                </div>
+
+                <div class="d-flex flex-column gap-8 align-items-end">
+                  <cx-tag [color]="card.statusTagColor" [text]="card.statusTagText" />
+                  @if (card.isOverride) {
+                    <cx-tag
+                      color="lily"
+                      [text]="'Cinema override' | cxTrans:'email-center/cinema-override.Tag'"
+                    />
+                  }
+                </div>
+              </div>
+
+              <div class="d-flex gap-16 align-items-start full-width">
+                <div class="flex-grow">
+                  <cx-select
+                    class="full-width d-block"
+                    outputType="string"
+                    [label]="'Send mode' | cxTrans:'email-center/send-mode.Label'"
+                    [canUnselect]="false"
+                    [hasResetOption]="false"
+                    [options]="sendModeOptions"
+                    [ngModel]="card.currentMode"
+                    (ngModelChange)="onEventModeChange(card.id, $event)"
+                  />
+                  @if (card.isOverride) {
+                    <p class="p3 c-t-g-700 m-t-4 m-0">
+                      {{
+                        'Default setting: [[mode]]'
+                          | cxTrans:'email-center/default-setting.Text':[['mode', card.defaultModeLabel]]
+                      }}
+                    </p>
+                  }
+                </div>
+
+                <div class="email-center__edit-btn-wrap">
+                  <button
+                    type="button"
+                    class="button secondary compact white-space-nowrap"
+                    (click)="openTemplateEditor(card.id)"
+                  >
+                    <span>{{ 'Edit template' | cxTrans:'email-center/edit-template.Button' }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </cx-section-box>
+        }
+      </div>
+    </div>
+
+    <div class="email-center__right d-flex flex-column gap-16">
+      <h2 class="p2 semibold c-t-b-900 transform-none m-0">
+        {{ 'Where these emails come from' | cxTrans:'email-center/sources.Title' }}
+      </h2>
+
+      <div class="d-flex flex-column gap-12 full-width">
+        <cx-section-box borderRadius="16px" contentPadding="16px 24px" class="d-block full-width">
+          <div class="d-flex flex-column gap-12">
+            <div class="d-flex flex-column gap-4">
+              <p class="p3 semibold c-t-b-700 m-0">
+                {{ 'Planung' | cxTrans:'email-center/sources/planung.Title' }}
+              </p>
+              <p class="p3 c-t-g-700 m-0">
+                {{
+                  'Cancelling, rescheduling or moving a show with sold tickets triggers the matching email.'
+                    | cxTrans:'email-center/sources/planung.Description'
+                }}
+              </p>
+            </div>
+
+            <p class="p3 c-t-b-800 m-0">
+              {{
+                'With “Ask before sending”, Planung asks you to confirm each email.'
+                  | cxTrans:'email-center/sources/planung.Note'
+              }}
+            </p>
+
+            <button
+              type="button"
+              class="button outline full-width"
+              (click)="planungModal.open()"
+            >
+              <span>{{ 'Go to Planung' | cxTrans:'email-center/sources/planung.Button' }}</span>
+              <i class="ri-arrow-right-s-line"></i>
+            </button>
+          </div>
+        </cx-section-box>
+
+        <cx-section-box borderRadius="16px" contentPadding="16px 24px" class="d-block full-width">
+          <div class="d-flex flex-column gap-12">
+            <div class="d-flex align-items-start justify-content-between gap-12">
+              <div class="d-flex flex-column gap-4 flex-grow">
+                <p class="p3 semibold c-t-b-700 m-0">
+                  {{
+                    'Email Marketing - Templates'
+                      | cxTrans:'email-center/sources/email-marketing.Title'
+                  }}
+                </p>
+                <p class="p3 c-t-g-700 m-0">
+                  {{
+                    'Wording and layout of each notification are edited as email templates.'
+                      | cxTrans:'email-center/sources/email-marketing.Description'
+                  }}
+                </p>
+              </div>
+
+              <cx-tag
+                color="lily"
+                [text]="'Custom assets' | cxTrans:'email-center/sources/email-marketing.Tag'"
+              />
+            </div>
+
+            <p class="p3 c-t-b-800 m-0">
+              {{
+                'Each notification has its own template with show placeholders.'
+                  | cxTrans:'email-center/sources/email-marketing.Note'
+              }}
+            </p>
+
+            <button
+              type="button"
+              class="button outline full-width"
+              (click)="openTemplateEditor(eventTypes.ShowCancelled)"
+            >
+              <span>
+                {{ 'Go to Email Marketing' | cxTrans:'email-center/sources/email-marketing.Button' }}
+              </span>
+              <i class="ri-arrow-right-s-line"></i>
+            </button>
+          </div>
+        </cx-section-box>
+
+        <cx-section-box borderRadius="16px" contentPadding="16px 24px" class="d-block full-width">
+          <div class="d-flex flex-column gap-12">
+            <div class="d-flex align-items-start justify-content-between gap-12">
+              <div class="d-flex flex-column gap-4 flex-grow">
+                <p class="p3 semibold c-t-b-700 m-0">
+                  {{
+                    'Customization Center'
+                      | cxTrans:'email-center/sources/customization.Title'
+                  }}
+                </p>
+                <p class="p3 c-t-g-700 m-0">
+                  {{
+                    'Logo and brand colors in the email header come from your default asset set.'
+                      | cxTrans:'email-center/sources/customization.Description'
+                  }}
+                </p>
+              </div>
+
+              <cx-tag
+                color="green"
+                [text]="'Using default assets' | cxTrans:'email-center/sources/customization.Tag'"
+              />
+            </div>
+
+            <p class="p3 c-t-b-800 m-0">
+              {{
+                'All colors are currently inherited from the default set.'
+                  | cxTrans:'email-center/sources/customization.Note'
+              }}
+            </p>
+
+            <button
+              type="button"
+              class="button outline full-width"
+              (click)="onCustomizationCenterClick()"
+            >
+              <span>
+                {{
+                  'Go to Customization Center'
+                    | cxTrans:'email-center/sources/customization.Button'
+                }}
+              </span>
+              <i class="ri-arrow-right-s-line"></i>
+            </button>
+          </div>
+        </cx-section-box>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-publish-to-cinemas-modal #publishModal (published)="onPublished($event)" />
+<app-copy-email-settings-modal #copyModal />
+<app-planung-notify-modal
+  #planungModal
+  (previewEmail)="openTemplateEditor(eventTypes.ShowCancelled)"
+/>

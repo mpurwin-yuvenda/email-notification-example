@@ -1,0 +1,79 @@
+@import "settings/colors";
+
+.template-editor__heading-row {
+  max-width: 719px;
+  width: 100%;
+
+  @media (max-width: 1120px) {
+    max-width: 100%;
+  }
+}
+
+.template-editor__columns {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+
+  @media (max-width: 1120px) {
+    flex-direction: column;
+  }
+}
+
+.template-editor__left {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 719px;
+  width: 100%;
+
+  @media (max-width: 1120px) {
+    max-width: 100%;
+  }
+}
+
+.template-editor__right {
+  flex: 0 0 483px;
+
+  @media (max-width: 1120px) {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+}
+
+.template-editor__textarea {
+  height: auto;
+  min-height: 84px;
+  resize: vertical;
+}
+
+.template-editor__preview-viewport {
+  overflow: auto;
+  max-height: 640px;
+}
+
+.template-editor__preview-card {
+  border: 1px solid $color-gray-300;
+  border-radius: 4px;
+  overflow: hidden;
+  min-height: 540px;
+  transform-origin: top center;
+  transition: transform 0.15s ease;
+}
+
+.template-editor__preview-bar {
+  height: 16px;
+  width: 100%;
+}
+
+.template-editor__preview-logo {
+  width: 144px;
+  height: auto;
+}
+
+.template-editor__details-box {
+  border-radius: 4px;
+  border: 1px solid $color-gray-300;
+}
+
+.template-editor__preview-footer {
+  border-top: 1px solid $color-gray-300;
+}

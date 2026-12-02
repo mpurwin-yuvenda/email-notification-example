@@ -1,0 +1,28 @@
+.email-center__columns {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+  }
+}
+
+.email-center__left {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.email-center__right {
+  flex: 0 0 504px;
+
+  @media (max-width: 1024px) {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+}
+
+.email-center__edit-btn-wrap {
+  padding-top: 22px;
+}

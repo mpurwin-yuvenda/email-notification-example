@@ -18,9 +18,9 @@ export const routes: Routes = [
       },
       {
         path: 'account/customisation-center',
-        loadComponent: () =>
-          import('./pages/customisation-center/customisation-center-page.component').then(
-            (m) => m.CustomisationCenterPageComponent,
+        loadChildren: () =>
+          import('./pages/customisation-center/customisation-center.routes').then(
+            (m) => m.CUSTOMISATION_CENTER_ROUTES,
           ),
       },
       {

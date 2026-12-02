@@ -1,0 +1,335 @@
+<div class="d-flex flex-column gap-16 full-width">
+  <div class="d-flex flex-column gap-8">
+    <cx-header
+      [heading]="'PERSONALISIERUNG' | cxTrans:'email-center/template-editor.Title'"
+      [showBackButton]="true"
+      [backButtonText]="'Zurück' | cxTrans:'email-center/template-editor/back.Button'"
+      [backLink]="backLink"
+      class="d-block"
+    />
+    <p class="p1 c-t-b-900 m-0">
+      {{
+        'Passen Sie Text und Aussehen dieser automatischen E-Mail an. Platzhalter wie {Filmtitel} oder {Uhrzeit} werden beim Versand automatisch durch die Daten der Vorstellung ersetzt.'
+          | cxTrans:'email-center/template-editor.Subtitle'
+      }}
+    </p>
+  </div>
+
+  <div class="template-editor__heading-row d-flex align-items-center justify-content-between gap-16 flex-wrap">
+    <h2 class="h5 c-t-b-900 m-0">{{ eventHeading() }}</h2>
+
+    <button type="button" class="button primary compact" (click)="applyBrandAssets()">
+      <span>{{ 'Apply Brand Assets' | cxTrans:'email-center/template-editor/apply-brand.Button' }}</span>
+    </button>
+  </div>
+
+  <div class="template-editor__columns">
+    <div class="template-editor__left d-flex flex-column justify-content-between">
+      <cx-accordion-group class="d-block full-width">
+        <cx-accordion
+          [title]="colorsAccordionTitle"
+          [subtitle]="'Wählen Sie hier Ihre Farben aus' | cxTrans:'email-center/template-editor/colors.Subtitle'"
+          [isOpen]="true"
+        >
+          <div class="row">
+            <div class="col-xs-12 col-sm-6">
+              <cx-color-picker
+                minWidth="100%"
+                [label]="'Grundfarbe' | cxTrans:'email-center/template-editor/color-primary.Label'"
+                [placeholder]="'#1269B0'"
+                [ngModel]="draft().primaryColor"
+                (ngModelChange)="updateDraftField('primaryColor', $event)"
+                (colorChanged)="updateDraftField('primaryColor', $event)"
+              />
+            </div>
+
+            <div class="col-xs-12 col-sm-6">
+              <cx-color-picker
+                minWidth="100%"
+                [label]="'Hintergrundfarbe' | cxTrans:'email-center/template-editor/color-background.Label'"
+                [placeholder]="'#FFFFFF'"
+                [ngModel]="draft().backgroundColor"
+                (ngModelChange)="updateDraftField('backgroundColor', $event)"
+                (colorChanged)="updateDraftField('backgroundColor', $event)"
+              />
+            </div>
+
+            <div class="col-xs-12 col-sm-6">
+              <cx-color-picker
+                minWidth="100%"
+                [label]="'Textfarbe' | cxTrans:'email-center/template-editor/color-text.Label'"
+                [placeholder]="'#444444'"
+                [ngModel]="draft().textColor"
+                (ngModelChange)="updateDraftField('textColor', $event)"
+                (colorChanged)="updateDraftField('textColor', $event)"
+              />
+            </div>
+
+            <div class="col-xs-12 col-sm-6">
+              <cx-color-picker
+                minWidth="100%"
+                [label]="'Schaltflächentextfarbe' | cxTrans:'email-center/template-editor/color-button-text.Label'"
+                [placeholder]="'#FFFFFF'"
+                [ngModel]="draft().buttonTextColor"
+                (ngModelChange)="updateDraftField('buttonTextColor', $event)"
+                (colorChanged)="updateDraftField('buttonTextColor', $event)"
+              />
+            </div>
+
+            <div class="col-xs-12 col-sm-6">
+              <cx-color-picker
+                minWidth="100%"
+                [label]="'Randfarbe' | cxTrans:'email-center/template-editor/color-border.Label'"
+                [placeholder]="'#E2E2E2'"
+                [ngModel]="draft().borderColor"
+                (ngModelChange)="updateDraftField('borderColor', $event)"
+                (colorChanged)="updateDraftField('borderColor', $event)"
+              />
+            </div>
+
+            <div class="col-xs-12 col-sm-6">
+              <cx-color-picker
+                minWidth="100%"
+                [label]="'Highlight-Farbe' | cxTrans:'email-center/template-editor/color-highlight.Label'"
+                [placeholder]="'#EDF5FC'"
+                [ngModel]="draft().highlightColor"
+                (ngModelChange)="updateDraftField('highlightColor', $event)"
+                (colorChanged)="updateDraftField('highlightColor', $event)"
+              />
+            </div>
+          </div>
+
+          <div class="d-flex gap-8 justify-content-end m-t-16 flex-wrap">
+            <button type="button" class="button secondary compact" (click)="resetToSystemTemplate()">
+              <i class="ri-refresh-line"></i>
+              <span>{{ 'Standard-Vorlage' | cxTrans:'email-center/template-editor/reset-default.Button' }}</span>
+            </button>
+
+            <button type="button" class="button primary compact" (click)="applyBrandAssets()">
+              <span>{{ 'Apply Brand Assets' | cxTrans:'email-center/template-editor/apply-brand.Button' }}</span>
+            </button>
+          </div>
+        </cx-accordion>
+
+        <cx-accordion
+          [title]="messageAccordionTitle"
+          [subtitle]="'Text und Platzhalter bearbeiten' | cxTrans:'email-center/template-editor/message.Subtitle'"
+        >
+          <div class="d-flex flex-column gap-12">
+            <cx-form-control
+              [label]="'Begrüßung' | cxTrans:'email-center/template-editor/greeting.Label'"
+            >
+              <input
+                type="text"
+                [ngModel]="draft().greeting"
+                (ngModelChange)="updateDraftField('greeting', $event)"
+              />
+            </cx-form-control>
+
+            <cx-form-control
+              [label]="'Einleitung' | cxTrans:'email-center/template-editor/intro.Label'"
+            >
+              <input
+                type="text"
+                [ngModel]="draft().intro"
+                (ngModelChange)="updateDraftField('intro', $event)"
+              />
+            </cx-form-control>
+
+            <cx-form-control
+              [label]="'Abschlusstext' | cxTrans:'email-center/template-editor/closing.Label'"
+            >
+              <textarea
+                class="template-editor__textarea"
+                rows="3"
+                [ngModel]="draft().closing"
+                (ngModelChange)="updateDraftField('closing', $event)"
+              ></textarea>
+            </cx-form-control>
+
+            <div class="d-flex flex-column gap-8">
+              <span class="t3 c-t-b-700">
+                {{ 'Platzhalter einfügen' | cxTrans:'email-center/template-editor/placeholders.Label' }}
+              </span>
+              <div class="d-flex flex-wrap gap-8">
+                @for (token of placeholders; track token) {
+                  <button
+                    type="button"
+                    class="button small-actions primary"
+                    (click)="appendPlaceholder(token)"
+                  >
+                    <span>{{ token }}</span>
+                  </button>
+                }
+              </div>
+            </div>
+
+            <cx-form-control
+              [label]="'Signatur' | cxTrans:'email-center/template-editor/sign-off.Label'"
+            >
+              <input
+                type="text"
+                [ngModel]="draft().signOff"
+                (ngModelChange)="updateDraftField('signOff', $event)"
+              />
+            </cx-form-control>
+          </div>
+        </cx-accordion>
+
+        <cx-accordion
+          [title]="logoAccordionTitle"
+          [subtitle]="'Fügen Sie hier Ihr Logo ein.' | cxTrans:'email-center/template-editor/logo.Subtitle'"
+        >
+          <div class="d-flex flex-column gap-12">
+            <cx-checkbox
+              [text]="'Cinetixx-Logo im Header anzeigen' | cxTrans:'email-center/template-editor/logo-toggle.Label'"
+              [ngModel]="draft().showLogo"
+              (ngModelChange)="updateDraftField('showLogo', $event)"
+            />
+
+            <cx-form-control
+              [label]="'Slogan' | cxTrans:'email-center/template-editor/tagline.Label'"
+            >
+              <input
+                type="text"
+                [ngModel]="draft().tagline"
+                (ngModelChange)="updateDraftField('tagline', $event)"
+              />
+            </cx-form-control>
+          </div>
+        </cx-accordion>
+
+        <cx-accordion
+          [title]="footerAccordionTitle"
+          [subtitle]="'Erstellen Sie hier Fußzeile zu Ihrem Newsletter' | cxTrans:'email-center/template-editor/footer.Subtitle'"
+        >
+          <cx-form-control
+            [label]="'Fußzeile' | cxTrans:'email-center/template-editor/footer.Label'"
+          >
+            <textarea
+              class="template-editor__textarea"
+              rows="3"
+              [ngModel]="draft().footerText"
+              (ngModelChange)="updateDraftField('footerText', $event)"
+            ></textarea>
+          </cx-form-control>
+        </cx-accordion>
+      </cx-accordion-group>
+
+      <div class="d-flex justify-content-end m-t-16">
+        <button type="button" class="button primary compact" (click)="saveTemplate()">
+          <span>{{ 'Speichern' | cxTrans:'email-center/template-editor/save.Button' }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="template-editor__right">
+      <cx-section-box background="blue" borderRadius="8px" contentPadding="16px" class="d-block full-width">
+        <div class="template-editor__preview-viewport">
+          <div
+            class="template-editor__preview-card"
+            [style.transform]="previewTransform()"
+            [style.background-color]="draft().backgroundColor"
+            [style.color]="draft().textColor"
+            [style.border-color]="draft().borderColor"
+          >
+            <div
+              class="template-editor__preview-bar"
+              [style.background-color]="draft().primaryColor"
+            ></div>
+
+            <div class="p-24 d-flex flex-column gap-16">
+              @if (draft().showLogo || draft().tagline) {
+                <div class="d-flex flex-column align-items-center text-center gap-4 m-b-8">
+                  @if (draft().showLogo) {
+                    <img
+                      src="assets/images/logos/cinetixx-logo.svg"
+                      alt="cinetixx"
+                      class="template-editor__preview-logo"
+                    />
+                  }
+                  @if (draft().tagline) {
+                    <p class="p3 bold m-0" [style.color]="draft().primaryColor">
+                      {{ draft().tagline }}
+                    </p>
+                  }
+                </div>
+              }
+
+              <p class="p2 semibold m-0" [style.color]="draft().textColor">
+                {{ draft().greeting }}
+              </p>
+
+              <p class="p3 m-0" [style.color]="draft().textColor">
+                {{ draft().intro }}
+              </p>
+
+              <div
+                class="template-editor__details-box p-16 d-flex flex-column gap-4"
+                [style.background-color]="draft().highlightColor"
+                [style.border-color]="draft().borderColor"
+              >
+                @for (line of draft().showDetailsLines; track $index; let first = $first) {
+                  @if (first) {
+                    <p class="p2 semibold c-t-b-800 m-0">{{ line }}</p>
+                  } @else {
+                    <p class="p3 c-t-b-800 m-0">{{ line }}</p>
+                  }
+                }
+              </div>
+
+              <p class="p3 m-0 white-space-pre-line" [style.color]="draft().textColor">
+                {{ draft().closing }}
+              </p>
+
+              <p class="p3 m-0" [style.color]="draft().textColor">
+                {{ draft().signOff }}
+              </p>
+
+              @if (draft().footerText) {
+                <div
+                  class="template-editor__preview-footer p-t-16"
+                  [style.border-top-color]="draft().borderColor"
+                >
+                  <p class="p3 c-t-g-600 m-0 white-space-pre-line">{{ draft().footerText }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-end gap-12 m-t-12">
+          <button
+            type="button"
+            class="icon-button"
+            [disabled]="!canZoomIn()"
+            [attr.aria-label]="'Zoom in' | cxTrans:'email-center/template-editor/zoom-in.Tooltip'"
+            (click)="zoomIn()"
+          >
+            <i class="ri-zoom-in-line"></i>
+          </button>
+
+          <button
+            type="button"
+            class="icon-button"
+            [disabled]="!canZoomOut()"
+            [attr.aria-label]="'Zoom out' | cxTrans:'email-center/template-editor/zoom-out.Tooltip'"
+            (click)="zoomOut()"
+          >
+            <i class="ri-zoom-out-line"></i>
+          </button>
+
+          <cx-select
+            cxMaxWidth="96px"
+            outputType="string"
+            [canUnselect]="false"
+            [hasResetOption]="false"
+            [options]="zoomOptions"
+            [ngModel]="selectedZoom()"
+            (ngModelChange)="onZoomChange($event)"
+          />
+        </div>
+      </cx-section-box>
+    </div>
+  </div>
+</div>

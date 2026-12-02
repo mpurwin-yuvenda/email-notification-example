@@ -1,0 +1,70 @@
+<cx-modal
+  #modal
+  [title]="'Publish to cinemas' | cxTrans:'email-center/publish-modal.Title'"
+  maxWidth="600px"
+  (closed)="resetSelection()"
+>
+  <ng-template>
+    <div class="d-flex flex-column gap-16">
+      <p class="p2 c-t-b-900 m-0">
+        {{
+          'Choose which cinemas should receive the current default email settings. Cinema-specific overrides in the selected cinemas will be replaced.'
+            | cxTrans:'email-center/publish-modal.Text'
+        }}
+      </p>
+
+      <cx-checkbox
+        [text]="'Select all cinemas' | cxTrans:'email-center/publish-modal/select-all.Label'"
+        [ngModel]="allSelected()"
+        [isInterSelect]="someSelected()"
+        (ngModelChange)="toggleAll($event)"
+      />
+
+      <div class="d-flex flex-column gap-12">
+        @for (cinema of cinemaSummaries(); track cinema.id) {
+          <cx-section-box
+            class="publish-cinema-card d-block full-width"
+            borderRadius="12px"
+            contentPadding="16px"
+            role="button"
+            tabindex="0"
+            [background]="selectedIdMap()[cinema.id] ? 'blue' : 'white'"
+            (click)="toggleCinema(cinema.id)"
+            (keydown.enter)="toggleCinema(cinema.id)"
+            (keydown.space)="$event.preventDefault(); toggleCinema(cinema.id)"
+          >
+            <div class="d-flex align-items-start gap-12">
+              <div (click)="$event.stopPropagation()">
+                <cx-checkbox
+                  [ngModel]="!!selectedIdMap()[cinema.id]"
+                  (ngModelChange)="setCinemaSelected(cinema.id, $event)"
+                />
+              </div>
+              <div class="d-flex flex-column gap-4 flex-grow">
+                <div class="d-flex align-items-center gap-8 flex-wrap">
+                  <span class="p2 semibold c-t-b-700">{{ cinema.name }}</span>
+                  <cx-tag [color]="cinema.tagColor" [text]="cinema.tagText" />
+                </div>
+                <p class="p3 c-t-g-800 m-0">{{ cinema.description }}</p>
+              </div>
+            </div>
+          </cx-section-box>
+        }
+      </div>
+    </div>
+  </ng-template>
+
+  <div buttons>
+    <button type="button" class="button tertiary" (click)="close()">
+      <span>{{ 'Cancel' | cxTrans:'email-center/publish-modal/cancel.Button' }}</span>
+    </button>
+    <button
+      type="button"
+      class="button primary compact"
+      [disabled]="!canPublish()"
+      (click)="confirmPublish()"
+    >
+      <span>{{ 'Publish to cinemas' | cxTrans:'email-center/publish-modal/confirm.Button' }}</span>
+    </button>
+  </div>
+</cx-modal>
