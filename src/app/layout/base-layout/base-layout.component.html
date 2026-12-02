@@ -1,0 +1,28 @@
+<cx-base-layout
+  logoImgKey="cx-manager-cinetixx.svg"
+  logoImgAlt="Manager"
+  version="ver-3397.1371"
+  namespace="main-menu"
+  [menuItems]="menuItems"
+  [favouritePaths]="favouritePaths()"
+  (favouritePathsChange)="favouritePaths.set($event)"
+  [userMenuItems]="userMenuItems"
+  [showToggleButton]="true"
+  [showManagerButton]="false"
+  [showNotificationsButton]="true"
+  [notificationsContent]="notificationsDropdown"
+  [shareForwardButtonsDropdown]="exportDataDropdown"
+  userName="Erika Mustermann"
+/>
+
+<cx-dropdown #exportDataDropdown color="white">
+  <div cx-menu class="p-16">
+    <p class="p3 c-t-g-600 m-0">Keine Exporte vorhanden.</p>
+  </div>
+</cx-dropdown>
+
+<cx-dropdown #notificationsDropdown color="white">
+  <div cx-menu class="p-16">
+    <p class="p3 c-t-g-600 m-0">Keine neuen Benachrichtigungen.</p>
+  </div>
+</cx-dropdown>
